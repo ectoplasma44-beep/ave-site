@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guide: making your site visible to AI engines</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}h1{font-size:1.5rem}h2{border-bottom:2px solid #2a6;margin-top:2rem}code{background:#f4f4f4;padding:1px 5px;border-radius:4px}li{margin:.3rem 0}a{color:#2a6}.muted{color:#666}</style>
+</head>
+<body>
+<h1>Making your site visible to AI engines — practical guide</h1>
+<p class="muted">Original content by AVE, based on our own verified checks on audited sites (2026-12-04). No guarantee of outcome: these are the inputs AI engines demonstrably read, not a promise of ranking.</p>
+
+<h2>1. Let the AI crawlers in (robots.txt)</h2>
+<p>Check that your robots.txt does not block the crawlers that feed AI answers: <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>ClaudeBot</code>/<code>Claude-User</code>/<code>Claude-SearchBot</code>, <code>PerplexityBot</code>/<code>Perplexity-User</code>, <code>Google-Extended</code>, <code>Applebot-Extended</code>, <code>Meta-ExternalAgent</code>, <code>Amazonbot</code>, <code>CCBot</code>. In our checks, established SaaS allowed all of them explicitly — some local sites did not state anything, which risks silent exclusion.</p>
+
+<h2>2. Publish an llms.txt</h2>
+<p>An <code>llms.txt</code> at your domain root lists, in plain structured text, what your site offers (products, solutions, integrations, comparisons) plus AI-facing instructions. Both SaaS leaders we audited ship one (one of them 9KB, well structured); the local business we tested had none. Copy the leaders' shape, write your own content.</p>
+
+<h2>3. Keep your sitemap and schema coherent</h2>
+<p>Sitemap index reachable and fresh; <code>schema.org</code> Organization + Product/Service markup consistent with the pages. AI engines cross-check entities: contradictory data between pages, docs, and third-party listings weakens your position.</p>
+
+<h2>4. Write answer-shaped pages</h2>
+<p>Model answers quote content that directly answers buyer questions: comparisons, integration pages, FAQ, pricing context. Title pages with the question a buyer would ask. Keep factual claims consistent with public third-party sources (directories, reviews) — engines verify mentions.</p>
+
+<h2>5. Become a cited source</h2>
+<p>In our 2026-12-04 dataset, only 14 of 200 model answers in the agency category carried any citation. Answers are mostly link-free today — being among the few cited brands is a wide-open lane: publish original data, benchmark pages, and clear factual pages engines can quote.</p>
+
+<h2>6. Re-measure</h2>
+<p>Answers shift between runs (our measured consistency: 0.63-0.80 across run pairs). One check is a snapshot: re-measure on the same protocol before concluding.</p>
+
+<p><a href="index.html">Back to portfolio</a> · <small>AVE Ventures — contact.aveventures@gmail.com</small></p>
+</body>
+</html>

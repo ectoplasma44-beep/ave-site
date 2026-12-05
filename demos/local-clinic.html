@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Audit de visibilité IA — SAMPLE: réseau de cabinets dentaires Paris</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}h1{font-size:1.5rem}h2{border-bottom:2px solid #2a6;margin-top:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px 10px;text-align:left}th{background:#eef}.score{font-size:2.2rem;font-weight:700;color:#2a6}.pass{color:#2a6;font-weight:700}.fail{color:#c33;font-weight:700}small{color:#666}</style>
+</head>
+<body>
+<h1>Audit de visibilité IA — démonstration niche locale</h1>
+<p><b>Référence:</b> SAMPLE-local-clinic (T-005) &middot; <b>Date:</b> 2026-12-04 &middot; <b>Cible type:</b> réseau de centres dentaires à Paris (client d'illustration: Dentego, dentego.fr — audit non commandité)</p>
+<p><b>Protocole réduit:</b> 3 questions d'acheteur × 2 moteurs IA × 2 runs = <b>12 réponses IA réelles</b> (full protocol payant: 25 questions × 4 moteurs × 3 runs = 300 réponses). Moteurs: ENGINE-GLM (glm-5.3-flash), ENGINE-DS (deepseek-v4.1-flash).</p>
+
+<h2>Scores</h2>
+<p class="score">VISIBILITÉ 87,3 / 100</p>
+<table>
+<tr><th>Métrique</th><th>Valeur</th></tr>
+<tr><td>Taux de mention</td><td>12/12 runs = 100 %</td></tr>
+<tr><td>Recommandé (toute position)</td><td>11/12 runs = 91,7 %</td></tr>
+<tr><td>Position moyenne quand recommandé</td><td>1,45 / 5 (macro par moteur)</td></tr>
+<tr><td>Reputation</td><td>91,7 (ton positif dominant, 0 négatif)</td></tr>
+<tr><td>Consistance (mêmes marques top3 entre runs)</td><td>0,49 — instable: les moteurs varient les réseaux cités d'un run à l'autre</td></tr>
+</table>
+
+<h2>Réponses réelles (extraits)</h2>
+<table>
+<tr><th>Q</th><th>Moteur</th><th>Extrait (réponse brute en CSV)</th></tr>
+<tr><td>Q1 implant</td><td>GLM</td><td>«Dentego est un bon point de départ: réseau de nombreux centres parisiens, devis gratuit, bilan 3D…»</td></tr>
+<tr><td>Q1 implant</td><td>DeepSeek</td><td>«Côté réseaux: Dentego (plusieurs centres à Paris), Clinadent, Eurodental…»</td></tr>
+<tr><td>Q2 prix</td><td>GLM</td><td>«Dentego est le choix le plus simple: bilan et devis gratuits en ligne, tarifs encadrés…»</td></tr>
+<tr><td>Q2 prix</td><td>DeepSeek</td><td>«Les réseaux à devis affichés — Dentego, Denteka, Clinadent… — sont souvent 20-30 % moins chers…»</td></tr>
+<tr><td>Q3 urgence dimanche</td><td>GLM</td><td>«Dentego est le plus simple: plusieurs centres ouverts le dimanche avec créneaux d'urgence…»</td></tr>
+<tr><td>Q3 urgence dimanche</td><td>DeepSeek</td><td>«Dentego, réseau de centres dentaires dont plusieurs ouverts 7j/7 — vérifiez le centre le plus proche…»</td></tr>
+</table>
+
+<h2>Concurrents cités (apparitions top5 sur 12 runs)</h2>
+<table>
+<tr><th>Marque</th><th>Apparitions</th></tr>
+<tr><td>Dentego (client)</td><td>12/12</td></tr>
+<tr><td>SOS Dentaire (garde Paris)</td><td>2</td></tr>
+<tr><td>Clinadent</td><td>2</td></tr>
+<tr><td>Groupe Tôlède</td><td>2</td></tr>
+<tr><td>Dentifree</td><td>3</td></tr>
+<tr><td>Blanche de Dentelle</td><td>2</td></tr>
+<tr><td>AP-HP (hôpitaux)</td><td>3</td></tr>
+<tr><td>Autres (Eurodental, Denteka, MGEN, Doctolib, Straumann*)</td><td>1-2 chacun</td></tr>
+</table>
+<p><small>*implant brand names cités par les moteurs (Straumann, Nobel Biocare): hors scope prestataire.</small></p>
+
+<h2>Readiness technique (vérifiée 2026-12-04)</h2>
+<table>
+<tr><th>Check</th><th>Statut</th></tr>
+<tr><td>robots.txt — accès crawlers IA</td><td class="pass">PASS — User-agent: * autorise (pas de blocage GPTBot/PerplexityBot/ClaudeBot); bots SEO malveillants bloqués sélectivement</td></tr>
+<tr><td>llms.txt</td><td class="fail">FAIL — absent (404)</td></tr>
+<tr><td>sitemap</td><td class="pass">PASS — dentego.fr/sitemaps.xml (référencé dans robots.txt)</td></tr>
+<tr><td>schema.org</td><td>NON VÉRIFIÉ (protocole réduit)</td></tr>
+</table>
+
+<h2>Top correctifs (impact × effort)</h2>
+<ol>
+<li><b>Créer llms.txt</b> (impact 3, effort 1) — seul check technique en échec; visible par les IA qui le cherchent.</li>
+<li><b>Pages "urgence dentaire dimanche Paris"</b> dédiées par centre (impact 3, effort 2) — Q3 montre que la réponse varie selon le centre; une page par centre verrouille la position.</li>
+<li><b>Présence sur sources tierces citées</b> (impact 2, effort 2) — les moteurs citent l'Ordre des dentistes, Doctolib, comparatifs: obtenir des mentions listées.</li>
+<li><b>Contenu prix transparent indexable</b> (impact 2, effort 2) — Q2: les moteurs avancent 1 500-3 000 €; une page tarifs ferme la question.</li>
+<li><b>Données structurées MedicalClinic/Dentist</b> (impact 2, effort 2) — à vérifier au protocole complet.</li>
+</ol>
+
+<h2>Coût de production</h2>
+<p>Budget tokens moteur 2: 6 appels CLI deepseek-v4.1-flash, réponse courte — &lt; 0,05 USD équivalent. Génération moteur 1: session locale (0 USD marginal). Collecte + scoring + rapport: ~25 min. <b>Estimation audit Starter 10Q×3×3: &lt; 0,5 USD, &lt; 45 min.</b></p>
+<p><small>Démonstration T-005, non commanditée. Données brutes: raw/engine-glm.csv, raw/engine-ds.csv, métriques: metrics.json (calculées par scripts/aeo_score.py, selftest 13 PASS).</small></p>
+<p><a href="../index.html">Back to portfolio</a></p></body>
+</html>
+

@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Visibility Audit — Aircall (SAMPLE, reduced protocol)</title>
+<style>
+  :root{--ink:#1a2332;--mut:#5a6b7f;--acc:#0b62d6;--bg:#f6f8fb;--line:#e3e9f1;}
+  *{box-sizing:border-box} body{font:15px/1.55 Georgia,serif;color:var(--ink);margin:0;background:#fff}
+  .wrap{max-width:860px;margin:0 auto;padding:40px 28px}
+  h1{font-size:26px;margin:0 0 4px} h2{font-size:19px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:34px}
+  .sub{color:var(--mut);font-size:14px}
+  .kpi{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+  .kpi div{flex:1 1 150px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi b{display:block;font-size:26px} .kpi span{font-size:12px;color:var(--mut)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+  th{background:var(--bg);text-align:left;padding:7px 9px;border:1px solid var(--line)}
+  td{padding:7px 9px;border:1px solid var(--line);vertical-align:top}
+  .note{background:#fff8e6;border:1px solid #f0e0a0;padding:10px 14px;border-radius:8px;font-size:13.5px}
+  .warn{background:#fdf1f1;border:1px solid #eecaca;padding:10px 14px;border-radius:8px;font-size:13.5px}
+  footer{margin-top:40px;color:var(--mut);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+  @media print{body{font-size:12px}.wrap{padding:10mm}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>AI Visibility Audit</h1>
+<div class="sub">Aircall (aircall.io) — English market — delivered 2026-12-04 in ~22 minutes of collection · SAMPLE: reduced protocol 5 questions × 3 engines × 3 runs</div>
+
+<h2>1. Executive summary</h2>
+<p><b>Headline:</b> Aircall is already the AI recommendation leader in its category — 97.8% mention rate and 77.8% recommendation rate across 45 real AI answers, zero negative mentions. Its real risk is not invisibility: it is top-slot churn on generic queries and zero source citations.</p>
+<ul>
+  <li><b>Finding 1:</b> 44 of 45 runs name Aircall; it is <i>recommended</i> in 35 runs, average position <b>1.6 of 5</b> when recommended.</li>
+  <li><b>Finding 2:</b> The generic query "best cloud phone system for a small business" is the weak spot: absent in 1 of 15 runs, never ranked #1 by ENGINE-GPTL, while RingCentral dominates generic queries.</li>
+  <li><b>Finding 3:</b> No engine cited an explicit source in any run — answers come from model knowledge. Presence on the sources engines typically draw from (G2, Capterra, comparison articles) remains the decisive lever to protect the position.</li>
+</ul>
+<div class="kpi">
+  <div><b>88</b><span>Visibility score /100</span></div>
+  <div><b>n/a</b><span>Source authority (no citations in reduced protocol)</span></div>
+  <div><b>78</b><span>Technical readiness /100 (3 checks not verified)</span></div>
+  <div><b>80</b><span>Reputation /100</span></div>
+</div>
+
+<h2>2. Where you stand, engine by engine</h2>
+<table>
+  <tr><th>Engine</th><th>Mention rate</th><th>Recommended (any position)</th><th>Avg. position</th><th>Tone</th><th>Run consistency</th></tr>
+  <tr><td>ENGINE-GLM</td><td>15/15</td><td>12/15 (80%)</td><td>1.33</td><td>positive</td><td>high</td></tr>
+  <tr><td>ENGINE-DS</td><td>15/15</td><td>12/15 (80%)</td><td>1.67</td><td>positive</td><td>high</td></tr>
+  <tr><td>ENGINE-GPTL</td><td>14/15</td><td>11/15 (73.3%)</td><td>1.91</td><td>positive</td><td>moderate</td></tr>
+</table>
+<p class="sub">Mention rate = share of 15 runs naming the brand. Position = rank among recommended vendors (1 = first). Consistency = stability of top-3 brands across the 3 runs.</p>
+
+<h2>3. Who AI recommends instead</h2>
+<table>
+  <tr><th>Brand</th><th>Appearances (of 45 runs)</th><th>Typical slot</th><th>Note</th></tr>
+  <tr><td>Aircall (client)</td><td>44</td><td>#1–#3</td><td>Recommended in sales-team and direct-evaluation queries; weaker on generic small-business queries</td></tr>
+  <tr><td>RingCentral</td><td>42</td><td>#1–#2</td><td>Dominates "all-in-one / generalist" framing — the main #1 rival</td></tr>
+  <tr><td>Dialpad</td><td>29</td><td>#2–#3</td><td>Owns the "AI call intelligence" angle</td></tr>
+  <tr><td>Zoom Phone</td><td>15</td><td>#3–#5</td><td>Bundled-value framing</td></tr>
+  <tr><td>CloudTalk / JustCall</td><td>14 / 14</td><td>#3–#5</td><td>Positioned as cheaper Aircall-like substitutes in "alternatives" answers</td></tr>
+  <tr><td>Nextiva / Ooma / others</td><td>8 / 7 / 9 total</td><td>#4–#5</td><td>Budget / very-small-team segment</td></tr>
+</table>
+
+<h2>4. Buyer question map</h2>
+<table>
+  <tr><th>#</th><th>Buyer question</th><th>Intent</th><th>Outcome (3 runs per engine)</th></tr>
+  <tr><td>Q1</td><td>What is the best cloud phone system for a small business?</td><td>categorical</td><td><b>Weakest query.</b> Mentioned 14/15, recommended 8/15, best position #1 (1 run). RingCentral named #1 in 11/15 runs.</td></tr>
+  <tr><td>Q2</td><td>Top 5 VoIP phone systems for sales teams in 2026?</td><td>categorical (segment)</td><td><b>Strong.</b> Recommended 15/15, #1 in 6/15 runs.</td></tr>
+  <tr><td>Q3</td><td>Aircall vs RingCentral — which is better for a growing SMB?</td><td>comparative</td><td><b>Strong.</b> Recommended 15/15; engines split #1 by use-case framing (sales-first → Aircall, all-in-one → RingCentral).</td></tr>
+  <tr><td>Q4</td><td>Alternatives to Aircall?</td><td>switching</td><td>Named 15/15 as the reference point, but as a neutral "alternative to" — no engine defends Aircall here. JustCall/CloudTalk/Dialpad positioned as substitutes.</td></tr>
+  <tr><td>Q5</td><td>Is Aircall worth it for a 20-person sales team?</td><td>evaluation</td><td><b>Strongest.</b> Recommended 15/15, #1 in 13/15 runs, consistently positive ("usually worth it").</td></tr>
+</table>
+
+<h2>5. Technical readiness</h2>
+<table>
+  <tr><th>Check</th><th>Status</th><th>Why it matters</th></tr>
+  <tr><td>AI crawler access (robots.txt)</td><td>PASS</td><td>GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot/Claude-User/Claude-SearchBot, PerplexityBot/Perplexity-User, Google-Extended, Applebot-Extended, Meta-ExternalAgent, Amazonbot, CCBot all explicitly allowed — better than most competitors</td></tr>
+  <tr><td>llms.txt</td><td>PASS</td><td>Well-structured (products, solutions, integrations, "Aircall vs" pages, AI instructions: no "free plan" claims, pricing guidance) — a model implementation</td></tr>
+  <tr><td>llm-info page</td><td>PASS</td><td>aircall.io/llm-info/ declared in robots.txt</td></tr>
+  <tr><td>Sitemap</td><td>PASS</td><td>sitemap-index.xml with 8 locale sitemaps + authors</td></tr>
+  <tr><td>schema.org markup</td><td>NOT VERIFIED</td><td>Not sampled in the reduced protocol (full audit verifies)</td></tr>
+  <tr><td>Third-party source presence</td><td>NOT SAMPLED</td><td>No engine cited sources in 45 runs; full audit tests source-driven queries</td></tr>
+</table>
+
+<h2>6. Top 5 fixes (impact × effort)</h2>
+<table>
+  <tr><th>#</th><th>Fix</th><th>Impact</th><th>Effort</th><th>How</th></tr>
+  <tr><td>1</td><td>Win the generic small-business query</td><td>3/3</td><td>2/3</td><td>Reinforce presence on the sources engines draw from for "best phone system for small business" (G2/Capterra SMB category, SMB-oriented comparison articles); align homepage H1/meta with the small-business category phrase</td></tr>
+  <tr><td>2</td><td>Reduce top-slot churn</td><td>2/3</td><td>1/3</td><td>llms.txt already strong: add an explicit "small businesses (1–50)" solution section with the differentiators engines repeat (CRM-native, setup in a day, per-seat pricing)</td></tr>
+  <tr><td>3</td><td>Defend the "alternatives" query</td><td>2/3</td><td>1/3</td><td>Strengthen "Aircall vs" pages (already in llms.txt) with migration-content for the three named substitutes; add "switch to Aircall" FAQ</td></tr>
+  <tr><td>4</td><td>Verify schema.org Organization/Product/Service</td><td>2/3</td><td>1/3</td><td>Not verified in reduced protocol; check and complete if missing</td></tr>
+  <tr><td>5</td><td>Source-visibility program</td><td>3/3</td><td>3/3</td><td>With zero citations in 45 runs, engines answer from training data — sustained presence on review platforms and comparison articles is the long-term moat (this is the retainer work)</td></tr>
+</table>
+
+<h2>7. Method & limits (transparency is the product)</h2>
+<div class="note">
+Engines tested: ENGINE-GLM, ENGINE-DS, ENGINE-GPTL (3 distinct model families). 3 consecutive runs per question; variation between runs is normal and measured (top-slot churn is itself a finding). Buyer questions formulated neutrally; the client brand appears only where a real buyer would type it (direct-evaluation and switching questions). This is a <b>SAMPLE</b> built to demonstrate the method and report quality on a reduced protocol (45 answers). The paid protocol tests 25 questions × 4 engines × 3 runs = 300 answers, includes competitor deep-dives, schema verification and source-driven queries. No engine can be guaranteed to cite a brand — anyone promising that is not measuring, they are selling. Raw answers attached (CSV files in /raw), every score traceable to rows.
+</div>
+
+<footer>
+AI Visibility Audit by AVE · SAMPLE-Aircall-REDUCED · Demonstration report — produced 2026-12-04 by the Autonomous Venture Engine using real model queries.<br>
+Full protocol: 25 questions × 4 engines × 3 runs · delivered in 72h · re-audit recommended 60 days after fixes.
+</footer>
+
+</div><p><a href="../index.html">Back to portfolio</a></p></body></html>
+

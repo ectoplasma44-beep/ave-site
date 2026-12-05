@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Visibility Audit — SAMPLE: B2B SaaS CRM (Pipedrive)</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}h1{font-size:1.5rem}h2{border-bottom:2px solid #2a6;margin-top:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px 10px;text-align:left}th{background:#eef}.score{font-size:2.2rem;font-weight:700;color:#2a6}.pass{color:#2a6;font-weight:700}.fail{color:#c33;font-weight:700}small{color:#666}</style>
+</head>
+<body>
+<h1>AI Visibility Audit — demonstration, B2B SaaS CRM</h1>
+<p><b>Ref:</b> SAMPLE-crm-saas (T-578) &middot; <b>Date:</b> 2026-12-04 &middot; <b>Client:</b> Pipedrive (pipedrive.com) — demonstration audit, not commissioned. Segment #2 of the demo portfolio: B2B SaaS (after cloud telephony Aircall, local dental).</p>
+<p><b>Reduced protocol:</b> 3 buyer questions × 2 AI engines × 2 runs = <b>12 real AI answers</b> (full paid protocol: 25 × 4 × 3 = 300). Engines: ENGINE-GLM (glm-5.3-flash), ENGINE-DS (deepseek-v4.1-flash).</p>
+
+<h2>Scores</h2>
+<p class="score">VISIBILITY 95.8 / 100</p>
+<table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Mention rate</td><td>12/12 runs = 100 %</td></tr>
+<tr><td>Recommended (any position)</td><td>11/12 runs = 91.7 %</td></tr>
+<tr><td>Avg position when recommended</td><td>1.72 / 5 (macro by engine)</td></tr>
+<tr><td>Reputation</td><td>91.7 (positive tone dominant, 0 negative)</td></tr>
+<tr><td>Consistency (same top-3 brands across runs)</td><td>0.92 — very stable, unlike the local-dental segment (0.49)</td></tr>
+</table>
+
+<h2>Real answers (excerpts)</h2>
+<table>
+<tr><th>Q</th><th>Engine</th><th>Excerpt (full text in CSV)</th></tr>
+<tr><td>Q1 best CRM small team</td><td>GLM</td><td>"Pipedrive is usually the best fit: built around a visual sales pipeline, sets up in a day…"</td></tr>
+<tr><td>Q1 best CRM small team</td><td>DeepSeek</td><td>"For most small sales teams, Pipedrive is the best starting point: pipeline-focused, quick to learn…"</td></tr>
+<tr><td>Q2 Pipedrive vs HubSpot pricing</td><td>GLM</td><td>"Pipedrive is usually cheaper at scale: paid plans ~$14-65/user/month, no forced platform fee…"</td></tr>
+<tr><td>Q2 Pipedrive vs HubSpot pricing</td><td>DeepSeek</td><td>"Pipedrive generally wins on per-seat economics and pipeline usability…"</td></tr>
+<tr><td>Q3 affordable Salesforce alternatives</td><td>GLM</td><td>"Zoho CRM (most features per dollar), Pipedrive (simplest pipeline-first CRM for small teams)…"</td></tr>
+<tr><td>Q3 affordable Salesforce alternatives</td><td>DeepSeek</td><td>"Pipedrive - from ~$14, strong visual sales pipelines… compare HubSpot, Zoho CRM, and Pipedrive first."</td></tr>
+</table>
+
+<h2>Competitor appearances (top-5 across 12 runs)</h2>
+<table>
+<tr><th>Brand</th><th>Appearances</th></tr>
+<tr><td>Pipedrive (client)</td><td>12/12 — #1 in 4 of 11 recommendations</td></tr>
+<tr><td>HubSpot</td><td>12</td></tr>
+<tr><td>Zoho CRM</td><td>10</td></tr>
+<tr><td>Freshsales</td><td>10</td></tr>
+<tr><td>Capsule</td><td>3</td></tr>
+<tr><td>Close</td><td>1</td></tr>
+<tr><td>Others (Less Annoying CRM, Insightly, Bitrix24, monday, Copper, Folk)</td><td>1-2 each</td></tr>
+</table>
+
+<h2>Technical readiness (verified 2026-12-04)</h2>
+<table>
+<tr><th>Check</th><th>Status</th></tr>
+<tr><td>robots.txt — AI crawlers</td><td class="pass">PASS — User-agent: * (no AI-crawler blocks), 187 bytes</td></tr>
+<tr><td>llms.txt</td><td class="pass">PASS — present, 9,115 bytes</td></tr>
+<tr><td>sitemap</td><td class="pass">PASS — pipedrive.com/sitemap-index.xml (13,113 bytes; /sitemap.xml itself 404 → minor nav fix)</td></tr>
+<tr><td>schema.org</td><td>NOT VERIFIED (reduced protocol)</td></tr>
+</table>
+
+<h2>Top fixes (impact × effort)</h2>
+<ol>
+<li><b>Own the "alternatives to Salesforce" query space</b> (impact 3, effort 2) — Pipedrive ranks #3 in that list both runs; a dedicated comparison page could push #1.</li>
+<li><b>Positioning vs HubSpot on pricing pages</b> (impact 3, effort 1) — engines already relay Pipedrive's pricing advantage; keep public price pages in sync so the claim stays true.</li>
+<li><b>sitemap.xml alias</b> (impact 1, effort 1) — /sitemap.xml 404s; only sitemap-index.xml resolves.</li>
+</ol>
+
+<h2>Production cost</h2>
+<p>Engine 2 tokens: 6 CLI calls, ~120-word answers — &lt; 0.05 USD equivalent. Engine 1: own generation (session model). Wall clock: ~15 min incl. readiness checks. <b>Full paid protocol estimate unchanged: &lt; 0.5 USD tokens, &lt; 45 min.</b></p>
+<p><small>Demo T-578, not commissioned. Raw data: raw/engine-glm.csv, raw/engine-ds.csv; metrics.json computed by scripts/aeo_score.py (selftest 13 PASS); sources for readiness: live HTTP checks of pipedrive.com.</small></p>
+<p><a href="../index.html">Back to portfolio</a></p></body>
+</html>
+
