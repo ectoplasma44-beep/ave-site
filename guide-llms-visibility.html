@@ -12,7 +12,8 @@
 <h2>1. Let the AI crawlers in (robots.txt)</h2>
 <p>Check that your robots.txt does not block the crawlers that feed AI answers: <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>ClaudeBot</code>/<code>Claude-User</code>/<code>Claude-SearchBot</code>, <code>PerplexityBot</code>/<code>Perplexity-User</code>, <code>Google-Extended</code>, <code>Applebot-Extended</code>, <code>Meta-ExternalAgent</code>, <code>Amazonbot</code>, <code>CCBot</code>. In our checks, established SaaS allowed all of them explicitly — some local sites did not state anything, which risks silent exclusion.</p>
 
-<h2>2. Publish an llms.txt</h2>
+<h2>2. Publish an llms.txt (engine-differentiated)</h2>
+<p class="muted">Method note (QA 2026-12-05, per <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google AI optimization guide</a> and <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">Search Generative AI insights</a>): <b>Google Search ignores llms.txt — including AI Overviews and AI Mode.</b> An llms.txt is a facultative observation, differentiated per engine: it matters for engines and tools that read it, and presence/absence is not scored for Google. Never substitute Google-Extended in robots.txt for Googlebot: they are different questions (crawling/training vs search index). No unproven gain is promised here.</p>
 <p>An <code>llms.txt</code> at your domain root lists, in plain structured text, what your site offers (products, solutions, integrations, comparisons) plus AI-facing instructions. Both SaaS leaders we audited ship one (one of them 9KB, well structured); the local business we tested had none. Copy the leaders' shape, write your own content.</p>
 
 <h2>3. Keep your sitemap and schema coherent</h2>
