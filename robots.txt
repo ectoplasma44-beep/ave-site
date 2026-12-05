@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ectoplasma44-beep.github.io/ave-site/sitemap.xml

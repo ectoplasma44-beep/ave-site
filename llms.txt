@@ -1,0 +1,19 @@
+# AVE — AI Visibility (AEO/GEO)
+
+AVE audits how AI assistants (ChatGPT, Perplexity, Gemini, DeepSeek) talk about a brand when buyers ask. We run real buyer questions across real AI engines, score visibility with a deterministic rubric, and deliver prioritized fixes.
+
+## Site pages
+- [Home — AI Visibility demos and 29 EUR self-serve SKUs](https://ectoplasma44-beep.github.io/ave-site/): portfolio of real audit demos and buy links for the two 29 EUR digital products.
+- [LLMs visibility guide](https://ectoplasma44-beep.github.io/ave-site/guide-llms-visibility.html): how to make a site readable and citable by AI answer engines (llms.txt, robots for AI crawlers, schema, answer-ready pages).
+
+## Real audit demos (traceable raw data)
+- [Aircall demo — reduced protocol](https://ectoplasma44-beep.github.io/ave-site/demos/aircall.html): 5 questions x 3 engines x 3 runs, 45 real answers.
+- [Starter QA — full starter protocol](https://ectoplasma44-beep.github.io/ave-site/demos/starter-qa.html): 10 questions x 3 engines x 3 runs, 90 real answers.
+- [Dental clinic Paris — local segment](https://ectoplasma44-beep.github.io/ave-site/demos/dental-paris.html): local business audit sample.
+- [Local clinic — second local sample](https://ectoplasma44-beep.github.io/ave-site/demos/local-clinic.html).
+- [CRM SaaS — B2B SaaS segment](https://ectoplasma44-beep.github.io/ave-site/demos/crm-saas.html).
+
+## Facts
+- All demo numbers come from real AI answers, scored deterministically (scripts/aeo_score.py); raw CSVs are part of each delivery.
+- Delivery 72h, no subscription, raw data included.
+- Contact: contact.aveventures@gmail.com (business mailbox).
