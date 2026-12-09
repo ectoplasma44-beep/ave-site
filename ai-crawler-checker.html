@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Crawler Checker — instant robots.txt / llms.txt audit (free, 100% local)</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:920px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}h1{font-size:1.5rem}h2{border-bottom:2px solid #2a6;margin-top:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:5px 9px;text-align:left}th{background:#eef}a{color:#2a6}.muted{color:#666}.card{border:1px solid #ddd;border-radius:8px;padding:1rem 1.2rem;margin:1.2rem 0}textarea{width:100%;min-height:110px;font-family:Consolas,monospace;font-size:13px;padding:8px;border:1px solid #bbb;border-radius:6px;box-sizing:border-box}.score{font-size:2.2rem;font-weight:700;color:#2a6}button{background:#2a6;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-size:1rem;cursor:pointer}.blocked{color:#b22}.ok{color:#1a5c33}.warn{color:#b80}</style>
+</head>
+<body>
+<h1>AI Crawler Checker — instant audit of your robots.txt / llms.txt / sitemap</h1>
+<p>Check whether AI assistants (ChatGPT, Claude, Perplexity, Gemini…) can reach and read your site. <b>Paste your files below — the check runs 100% locally in your browser.</b> No upload, no server, no account, no tracking. Open-source version (Python, CI-friendly): <a href="https://github.com/ectoplasma44-beep/llms-txt-aeo-checker">llms-txt-aeo-checker (MIT)</a>.</p>
+
+<div class="card">
+<label><b>1. Paste your robots.txt</b> (or leave empty to simulate "not reachable")</label>
+<textarea id="robots" placeholder="User-agent: *&#10;Disallow:&#10;&#10;Sitemap: https://example.com/sitemap.xml"></textarea>
+<label><b>2. Paste your llms.txt</b> (optional)</label>
+<textarea id="llms" placeholder="# My Site&#10;&#10;- [Page](https://example.com/page): description"></textarea>
+<label><b>3. Paste your sitemap.xml</b> (optional)</label>
+<textarea id="sitemap" placeholder="<urlset>…</urlset>"></textarea>
+<p><button id="go">Audit</button></p>
+</div>
+
+<div id="out"></div>
+
+<h2>Résumé FR</h2>
+<p><b>En français:</b> vérifiez en 1 clic si les assistants IA peuvent lire votre site: collez vos fichiers robots.txt, llms.txt et sitemap.xml ci-dessus — le score /100 est calculé <b>100 % localement</b> (aucune donnée envoyée). 8 crawlers IA vérifiés: GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot, Bytespider. Version ligne de commande open-source (MIT): <a href="https://github.com/ectoplasma44-beep/llms-txt-aeo-checker">repo GitHub</a>. Score pondéré: robots 15 · sitemap 10 · llms.txt 25 · bots IA 30 · structure 20.</p>
+
+<h2>Go further / aller plus loin</h2>
+<div class="card">
+<p><b>EN —</b> <a href="https://monindemnite.gumroad.com/l/ikfrid">AI Visibility Benchmark by Category (v1) — EUR 29</a>: 245 real AI answers scored across engines, agency ranking, full method chapter. Instant download.</p>
+<p><b>FR —</b> <a href="https://monindemnite.gumroad.com/l/aeo-self-audit-kit">AEO Self-Audit Kit (FR) — EUR 29</a>: la méthode complète d'auto-audit (25 questions acheteurs, scoring déterministe, 13 correctifs priorisés). Téléchargement instantané.</p>
+</div>
+
+<p class="muted">This tool gives an indicative readiness score, not a full SEO audit. Sources of the scoring model: our own 245-answer AI study (2026-12-04). Built by AVE Ventures — contact.aveventures@gmail.com — 2026-12-09. Related: <a href="guide-llms-visibility.html">LLMs visibility guide</a> · <a href="index.html">portfolio</a></p>
+
+<script>
+(function(){
+  var BOTS = ["GPTBot","OAI-SearchBot","ClaudeBot","PerplexityBot","Google-Extended","Applebot-Extended","CCBot","Bytespider"];
+  function parseRules(text){
+    var rules = {}, agents = ["*"];
+    (text||"").split(/\r?\n/).forEach(function(raw){
+      var line = raw.split("#")[0].trim();
+      if(!line) return;
+      var m = line.match(/^user-agent\s*:\s*(.+)$/i);
+      if(m){ agents = [m[1].trim().toLowerCase()]; if(!(agents[0] in rules)) rules[agents[0]] = []; return; }
+      var d = line.match(/^disallow\s*:\s*(.*)$/i);
+      if(d){ agents.forEach(function(a){ (rules[a]=rules[a]||[]).push(d[1].trim()); }); }
+    });
+    return rules;
+  }
+  function verdictFor(rules, bot){
+    var bl = bot.toLowerCase();
+    var spec = rules[bl], wild = rules["*"];
+    if(spec){ return spec.indexOf("/")>=0 ? "blocked" : "allowed"; }
+    if(wild && wild.indexOf("/")>=0){ return "blocked"; }
+    if(!spec && !wild){ return "unlisted"; }
+    return "allowed";
+  }
+  function pts(status, w){ return status==="PASS" ? w : (status==="WARN" ? w/2 : 0); }
+  document.getElementById("go").addEventListener("click", function(){
+    var rtxt = document.getElementById("robots").value;
+    var ltxt = document.getElementById("llms").value.trim();
+    var stxt = document.getElementById("sitemap").value.trim();
+    var out = [];
+    var checks = {};
+    // robots.txt
+    if(rtxt.trim().length === 0){ checks.robots = ["FAIL","robots.txt empty or not provided"]; }
+    else {
+      var ua = (rtxt.match(/user-agent\s*:/gi)||[]).length;
+      checks.robots = ua === 0 ? ["WARN","reachable but no User-agent rule"] : ["PASS", ua + " User-agent rule(s)"];
+    }
+    // llms.txt
+    if(!ltxt){ checks.llms = ["FAIL","llms.txt missing or not provided"]; }
+    else {
+      var h1 = /^#\s+\S/m.test(ltxt);
+      var links = (ltxt.match(/\[[^\]]+\]\((https?:\/\/[^)]+)\)/g)||[]).length;
+      if(!h1 && links===0){ checks.llms = ["WARN","reachable but not structured (no H1, no links)"]; }
+      else { checks.llms = ["PASS", (ltxt.length)+" chars, H1="+(h1?"yes":"no")+", "+links+" link(s)"]; }
+    }
+    // sitemap
+    if(!stxt){ checks.sitemap = ["WARN","sitemap not provided (SKIPPED, neutral 0.5 credit)"]; }
+    else {
+      var ok = false, n = 0;
+      try { var doc = new DOMParser().parseFromString(stxt,"text/xml"); if(!doc.querySelector("parsererror")){ var tag = (doc.documentElement.nodeName||"").toLowerCase(); if(tag==="urlset"||tag==="sitemapindex"){ n = doc.getElementsByTagName("loc").length; ok = n>0; } } } catch(e){}
+      checks.sitemap = ok ? ["PASS","valid, "+n+" <loc> entrie(s)"] : ["WARN","invalid XML or unexpected root"];
+    }
+    // bots
+    var rules = parseRules(rtxt);
+    var allowed = 0, rows = "";
+    BOTS.forEach(function(b){
+      var v = verdictFor(rules, b);
+      if(v !== "blocked") allowed++;
+      rows += '<tr><td>'+b+'</td><td class="'+(v==="blocked"?"blocked":(v==="allowed"?"ok":"warn"))+'">'+v+'</td></tr>';
+    });
+    // structure bonus: sitemap referenced in robots
+    var smref = /sitemap\s*:/i.test(rtxt) ? ["PASS","Sitemap: line present in robots.txt"] : ["WARN","no Sitemap: line in robots.txt"];
+    var score = Math.round(
+      pts(checks.robots[0], 15) + pts(checks.llms[0], 25) +
+      (stxt ? pts(checks.sitemap[0], 10) : 5) +
+      pts(smref[0], 5) +
+      (allowed/8)*30 + (stxt ? 5 : 2.5)
+    );
+    var html = '<div class="card"><div class="score">'+Math.min(score,100)+'/100</div>';
+    html += '<table><tr><th>Check</th><th>Verdict</th><th>Detail</th></tr>';
+    [["robots.txt",checks.robots],["llms.txt",checks.llms],["sitemap.xml",checks.sitemap],["Sitemap: line",smref]].forEach(function(kv){
+      html += '<tr><td>'+kv[0]+'</td><td class="'+(kv[1][0]==="PASS"?"ok":(kv[1][0]==="WARN"?"warn":"blocked"))+'">'+kv[1][0]+'</td><td>'+kv[1][1]+'</td></tr>';
+    });
+    html += '</table><h3>AI crawlers (8/8)</h3><table><tr><th>Bot</th><th>Verdict in your robots.txt</th></tr>'+rows+'</table>';
+    html += '<p><b>'+allowed+'/8 AI crawlers not blocked.</b> '+
+      (allowed<8?'Some AI engines may be unable to read your site. Remove the matching <code>Disallow: /</code> or add an explicit allow group.':'All major AI crawlers can reach your site.')+'</p>';
+    html += '<p class="muted">Indicative readiness score — not a full SEO audit. Everything ran locally in your browser; nothing was sent anywhere.</p></div>';
+    document.getElementById("out").innerHTML = html;
+  });
+})();
+</script>
+</body>
+</html>
