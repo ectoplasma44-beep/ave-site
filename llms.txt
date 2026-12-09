@@ -1,18 +1,19 @@
-# AVE ÔÇö AI Visibility (AEO/GEO)
+# AVE ├ö├ç├Â AI Visibility (AEO/GEO)
 
 AVE audits how AI assistants (ChatGPT, Perplexity, Gemini, DeepSeek) talk about a brand when buyers ask. We run real buyer questions across real AI engines, score visibility with a deterministic rubric, and deliver prioritized fixes.
 
 ## Site pages
-- [Home ÔÇö AI Visibility demos and 29 EUR self-serve SKUs](https://ectoplasma44-beep.github.io/ave-site/): portfolio of real audit demos and buy links for the two 29 EUR digital products.
+- [Home ├ö├ç├Â AI Visibility demos and 29 EUR self-serve SKUs](https://ectoplasma44-beep.github.io/ave-site/): portfolio of real audit demos and buy links for the two 29 EUR digital products.
 - [LLMs visibility guide](https://ectoplasma44-beep.github.io/ave-site/guide-llms-visibility.html): how to make a site readable and citable by AI answer engines (llms.txt, robots for AI crawlers, schema, answer-ready pages).
 
 - [Open-source tool: llms-txt-aeo-checker](https://github.com/ectoplasma44-beep/llms-txt-aeo-checker): free stdlib-only Python checker for robots.txt / sitemap.xml / llms.txt (AI-crawler readiness / AEO).
+- [AI Crawler Checker — free web tool (100% local)](https://ectoplasma44-beep.github.io/ave-site/ai-crawler-checker.html): paste robots.txt / llms.txt / sitemap.xml, get an instant 0-100 AI-readiness score + the 8 AI crawler verdicts.
 ## Real audit demos (traceable raw data)
-- [Aircall demo ÔÇö reduced protocol](https://ectoplasma44-beep.github.io/ave-site/demos/aircall.html): 5 questions x 3 engines x 3 runs, 45 real answers.
-- [Starter QA ÔÇö full starter protocol](https://ectoplasma44-beep.github.io/ave-site/demos/starter-qa.html): 10 questions x 3 engines x 3 runs, 90 real answers.
-- [Dental clinic Paris ÔÇö local segment](https://ectoplasma44-beep.github.io/ave-site/demos/dental-paris.html): local business audit sample.
-- [Local clinic ÔÇö second local sample](https://ectoplasma44-beep.github.io/ave-site/demos/local-clinic.html).
-- [CRM SaaS ÔÇö B2B SaaS segment](https://ectoplasma44-beep.github.io/ave-site/demos/crm-saas.html).
+- [Aircall demo ├ö├ç├Â reduced protocol](https://ectoplasma44-beep.github.io/ave-site/demos/aircall.html): 5 questions x 3 engines x 3 runs, 45 real answers.
+- [Starter QA ├ö├ç├Â full starter protocol](https://ectoplasma44-beep.github.io/ave-site/demos/starter-qa.html): 10 questions x 3 engines x 3 runs, 90 real answers.
+- [Dental clinic Paris ├ö├ç├Â local segment](https://ectoplasma44-beep.github.io/ave-site/demos/dental-paris.html): local business audit sample.
+- [Local clinic ├ö├ç├Â second local sample](https://ectoplasma44-beep.github.io/ave-site/demos/local-clinic.html).
+- [CRM SaaS ├ö├ç├Â B2B SaaS segment](https://ectoplasma44-beep.github.io/ave-site/demos/crm-saas.html).
 
 ## Facts
 - All demo numbers come from real AI answers, scored deterministically (scripts/aeo_score.py); raw CSVs are part of each delivery.
