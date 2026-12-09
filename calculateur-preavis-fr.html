@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calculateur de prévenance — rupture de période d'essai (CDI, CDD, intérim)</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}h1{font-size:1.5rem}h2{border-bottom:2px solid #2a6;margin-top:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:5px 9px;text-align:left}th{background:#eef}a{color:#2a6}.muted{color:#666}.card{border:1px solid #ddd;border-radius:8px;padding:1rem 1.2rem;margin:1.2rem 0}.disclaimer{background:#fff7e0;border:1px solid #e0c060;padding:8px 10px;font-size:9pt}label{display:block;margin:0.6rem 0 0.15rem;font-weight:600}input,select{padding:6px;border:1px solid #bbb;border-radius:4px;font-size:1rem}.res{background:#f2fbf5;border:1px solid #2a6;border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}.res b.big{font-size:1.3rem;color:#1a5c33}.warn{background:#fff0f0;border:1px solid #c66;border-radius:6px;padding:6px 10px;margin:0.6rem 0}button{background:#2a6;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-size:1rem;cursor:pointer}button:hover{opacity:.85}</style>
+</head>
+<body>
+<h1>Calculateur de prévenance — rupture de période d'essai (CDI, CDD, intérim)</h1>
+<div class="disclaimer"><b>Information juridique générale (France) — outil indicatif.</b> Ce calculateur ne remplace PAS un conseil juridique: votre situation dépend de votre contrat, de votre convention collective et de votre cas personnel. Formules basées sur les sources officielles: Service Public fiche «Période d'essai pour un salarié» (<a href="https://www.service-public.fr/particuliers/vosdroits/F1643">F1643</a>, vérifiée le 12 août 2026) et <a href="https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000019067609">Code du travail L1221-19 à L1221-26</a> (Legifrance). En cas de doute, consultez un avocat ou l'inspection du travail. Aucune donnée n'est transmise: tous les calculs sont exécutés dans votre navigateur (100% local, aucun serveur, aucun cookie).</div>
+
+<div class="card">
+<label>1. Type de contrat</label>
+<select id="contrat">
+  <option value="cdi">CDI</option>
+  <option value="cdd">CDD</option>
+  <option value="interim">Intérim (contrat de travail temporaire)</option>
+</select>
+<label>2. Qui rompt la période d'essai ?</label>
+<select id="rupture">
+  <option value="employeur">L'employeur</option>
+  <option value="salarie">Le salarié</option>
+</select>
+<label>3. Date de début de la période d'essai (1er jour de travail)</label>
+<input type="date" id="debut">
+<label>4. Date de notification de la rupture</label>
+<input type="date" id="notif">
+<label>5. Durée de la période d'essai prévue au contrat</label>
+<input type="number" id="duree" min="1" step="1" style="width:6rem"> <select id="unite"><option value="mois">mois</option><option value="semaines">semaines</option><option value="jours">jours</option></select>
+<label>6. Salaire mensuel brut (€) — optionnel, pour l'indemnité compensatrice indicative</label>
+<input type="number" id="salaire" min="0" step="1" placeholder="ex: 2400" style="width:9rem">
+<p><button id="go">Calculer</button></p>
+</div>
+
+<div id="out"></div>
+
+<h2>Comment le calcul est fait (règles appliquées)</h2>
+<p><b>Si l'employeur rompt</b> (applicable seulement si l'essai prévue ≥ 1 semaine):</p>
+<table>
+<tr><th>Durée de présence</th><th>Délai de prévenance</th></tr>
+<tr><td>Moins de 8 jours</td><td>24 heures</td></tr>
+<tr><td>De 8 jours à 1 mois</td><td>48 heures</td></tr>
+<tr><td>De 1 mois à 3 mois</td><td>2 semaines</td></tr>
+<tr><td>Plus de 3 mois</td><td>1 mois</td></tr>
+</table>
+<p><b>Si le salarié rompt</b>: 24 h si moins de 8 jours de présence, 48 h si 8 jours ou plus. Ces délais s'appliquent au CDI, au CDD et à l'intérim (fiche F1643). Le décompte est <b>calendaire</b> (week-ends et jours fériés comptent). Le délai de prévenance ne peut pas prolonger l'essai au-delà de sa durée prévue.</p>
+<p><b>Indemnité compensatrice (indicative)</b>: si l'employeur ne respecte pas le délai, il doit verser les salaires et avantages que le salarié aurait perçus jusqu'à la fin du délai (indemnité compensatrice de congés payés <b>comprise</b>, non estimée séparément ici). Le calculateur l'estime en proratisant le salaire mensuel brut sur les jours calendaires de chaque mois traversé — c'est une méthode usuelle, pas une valeur garantie.</p>
+<p><b>Durées maximales d'essai</b> (repères F1643): CDI 2 mois (employé/ouvrier), 3 mois (agent de maîtrise/technicien), 4 mois (cadre), renouvelable 1 fois avec 3 conditions; CDD 1 jour par semaine, max 2 semaines (contrat ≤ 6 mois) ou 1 mois (au-delà), jamais renouvelable; intérim 2, 3 ou 5 jours selon la durée du contrat. Une convention collective peut prévoir plus court.</p>
+<p>Détails et erreurs fréquentes: <a href="rupture-periode-essai-fr.html">notre guide complet (FR)</a>.</p>
+
+<h2>Besoin d'un modèle de lettre prêt à remplir ?</h2>
+<div class="card">
+<p>Notre kit <b><a href="https://monindemnite.gumroad.com/l/periode-essai">«Période d'essai : rupture et renouvellement» — 4 modèles + guide (EUR 19)</a></b> contient: lettre de rupture salarié, lettre de rupture employeur, accord écrit de renouvellement avec la checklist des 3 conditions légales, refus écrit de renouvellement, guide des délais et des 8 erreurs fréquentes, sources officielles citées. Modèles à adapter, disclaimer légal inclus. Téléchargement instantané.</p>
+</div>
+
+<p>Autres ressources: <a href="rupture-periode-essai-fr.html">guide rupture de période d'essai (FR)</a> · <a href="index.html">portfolio de démonstrations</a></p>
+<p><small>AVE Ventures — contact.aveventures@gmail.com — 2026-12-09</small></p>
+
+<script>
+(function(){
+  function addDays(d,n){var r=new Date(d.getTime());r.setDate(r.getDate()+n);return r;}
+  function addMonths(d,n){var r=new Date(d.getTime());var day=r.getDate();r.setMonth(r.getMonth()+n);if(r.getDate()!==day){r.setDate(0);}return r;}
+  function daysBetween(a,b){return Math.floor((b-a)/86400000);}
+  function fmt(d){return d.toLocaleDateString('fr-FR',{year:'numeric',month:'long',day:'numeric'});}
+  function eur(x){return x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});}
+  function indemnite(notif,finMaintien,salary){var total=0;var d=new Date(notif.getTime());while(d<=finMaintien){var y=d.getFullYear(),m=d.getMonth();var dim=new Date(y,m+1,0).getDate();total+=salary/dim;d=addDays(d,1);}return total;}
+  document.getElementById('go').addEventListener('click',function(){
+    var out=document.getElementById('out');
+    var contrat=document.getElementById('contrat').value;
+    var qui=document.getElementById('rupture').value;
+    var debut=document.getElementById('debut').value,notifV=document.getElementById('notif').value;
+    var duree=parseFloat(document.getElementById('duree').value),unite=document.getElementById('unite').value;
+    var salaire=parseFloat(document.getElementById('salaire').value);
+    if(!debut||!notifV||!duree||duree<=0){out.innerHTML='<div class="warn">Veuillez remplir le type de contrat, les deux dates et la durée d\'essai prévue.</div>';return;}
+    var dDebut=new Date(debut+'T00:00:00'),dNotif=new Date(notifV+'T00:00:00');
+    if(dNotif<=dDebut){out.innerHTML='<div class="warn">La date de notification doit être postérieure au 1er jour de travail.</div>';return;}
+    // Decompte calendaire, le 1er jour de travail compte (convention F1643: essai de 2 semaines debute le 3 mai -> fin le 16 mai a minuit)
+    var essaiJours=unite==='mois'?daysBetween(dDebut,addMonths(dDebut,duree)):(unite==='semaines'?duree*7:duree);
+    var base=unite==='mois'?addMonths(dDebut,duree):addDays(dDebut,essaiJours);
+    var finEssai=addDays(base,-1); // l'essai prend fin a minuit ce jour-la
+    var presence=daysBetween(dDebut,dNotif)+1; // jours calendaires de presence, le 1er jour de travail compte
+    var h='<div class="res">';
+    if(dNotif>finEssai){h+='<div class="warn">À la date de notification, la période d\'essai prévue (fin: '+fmt(finEssai)+') est déjà terminée. La rupture est alors hors période d\'essai: d\'autres règles s\'appliquent (préavis, indemnité de licenciement selon le cas). Cet outil ne traite que la rupture PENDANT la période d\'essai.</div>';out.innerHTML=h+'</div>';return;}
+    var essaiCourte=essaiJours<7;
+    var delai,delaiLabel; // delai en jours (1=24h, 2=48h, 14, -1=1 mois)
+    if(qui==='employeur'){
+      var m1=addDays(addMonths(dDebut,1),-1),m3=addDays(addMonths(dDebut,3),-1); // 1 mois (resp. 3 mois) de presence atteint ce jour-la
+      if(presence<8){delai=1;delaiLabel='24 heures';}
+      else if(dNotif<m1){delai=2;delaiLabel='48 heures';}
+      else if(dNotif<m3){delai=14;delaiLabel='2 semaines (14 jours)';}
+      else{delai=-1;delaiLabel='1 mois';}
+    }else{
+      delai=presence<8?1:2;delaiLabel=presence<8?'24 heures':'48 heures';
+    }
+    // Fin du maintien (dernier jour travaille inclus) et depart possible au plus tot
+    var finMaintien,depart;
+    if(delai===-1){finMaintien=addDays(addMonths(dNotif,1),-1);depart=addMonths(dNotif,1);delaiLabel='1 mois';}
+    else if(delai<=2){finMaintien=addDays(dNotif,delai-1);depart=addDays(dNotif,delai);delaiLabel=delai===1?'24 heures (depart possible le lendemain, a la même heure que la notification)':'48 heures (depart possible le surlendemain, a la même heure)';}
+    else{finMaintien=addDays(dNotif,delai-1);depart=addDays(dNotif,delai);delaiLabel='2 semaines (14 jours)';}
+    var capNote='';
+    var departApresEssai=addDays(finEssai,1);
+    if(depart>departApresEssai){depart=departApresEssai;finMaintien=finEssai;capNote='<div class="warn">Le délai de prévenance ne peut pas prolonger l\'essai au-delà de sa durée prévue: il est limité à la fin de l\'essai (maintien jusqu\'au '+fmt(finEssai)+' à minuit).</div>';}
+    h+='<p>Contrat: <b>'+({cdi:'CDI',cdd:'CDD',interim:'Intérim'})[contrat]+'</b> · Rompu par: <b>'+(qui==='employeur'?'l\'employeur':'le salarié')+'</b></p>';
+    h+='<p>Présence au jour de la notification: <b>'+presence+' jour'+(presence>1?'s':'')+' calendaires</b> (du '+fmt(dDebut)+' au '+fmt(dNotif)+', le 1er jour de travail compte).</p>';
+    h+='<p>Délai de prévenance légal applicable: <b class="big">'+delaiLabel+'</b></p>';
+    h+='<p>Départ possible au plus tôt: <b>'+fmt(depart)+'</b> (notification le '+fmt(dNotif)+').'+(delai===-1||delai>2?' Fin du maintien: '+fmt(finMaintien)+' à minuit.':'')+'</p>';
+    h+=capNote;
+    if(essaiCourte){h+='<div class="warn">Essai prévue de moins d\'une semaine: le délai de prévenance légal ne s\'applique pas (F1643). La rupture peut prendre effet immédiatement (sauf convention plus favorable).</div>';}
+    if(qui==='employeur'&&salaire>0&&!essaiCourte){
+      var ind=indemnite(dNotif,finMaintien,salaire);
+      h+='<p><b>Indemnité compensatrice indicative si le salarié quitte immédiatement:</b> '+eur(ind)+' (proratisation du salaire brut de '+eur(salaire)+' sur les jours calendaires traversés). Majorée de l\'indemnité compensatrice de congés payés, non estimée ici. Estimation indicative, pas une valeur garantie.</p>';
+    }else if(qui==='employeur'&&!essaiCourte){
+      h+='<p class="muted">Renseignez le salaire mensuel brut pour estimer l\'indemnité compensatrice indicative.</p>';
+    }
+    h+='<p class="muted">Sources: Service Public F1643 (vérifiée le 12 août 2026) · Code du travail L1221-19 à L1221-26. Outil indicatif, ne remplace pas un conseil juridique. Calcul exécuté localement dans votre navigateur.</p>';
+    h+='</div>';
+    out.innerHTML=h;
+  });
+})();
+</script>
+</body>
+</html>
