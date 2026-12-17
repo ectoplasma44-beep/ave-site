@@ -1,21 +1,24 @@
-# AVE ├ö├ç├Â AI Visibility (AEO/GEO)
+# AVE Ventures • Visibilité des marques dans les réponses IA
 
-AVE audits how AI assistants (ChatGPT, Perplexity, Gemini, DeepSeek) talk about a brand when buyers ask. We run real buyer questions across real AI engines, score visibility with a deterministic rubric, and deliver prioritized fixes.
+AVE étudie les mentions, recommandations et liens cités dans des réponses datées. Les résultats dépendent du protocole et ne garantissent pas de résultat futur.
 
-## Site pages
-- [Home ├ö├ç├Â AI Visibility demos and 29 EUR self-serve SKUs](https://ectoplasma44-beep.github.io/ave-site/): portfolio of real audit demos and buy links for the two 29 EUR digital products.
-- [LLMs visibility guide](https://ectoplasma44-beep.github.io/ave-site/guide-llms-visibility.html): how to make a site readable and citable by AI answer engines (llms.txt, robots for AI crawlers, schema, answer-ready pages).
+## Offres et méthode
+- [Portfolio](https://ectoplasma44-beep.github.io/ave-site/) — études indépendantes et ressources.
+- [Audit pilote](https://ectoplasma44-beep.github.io/ave-site/audit-geo-199.html) — 199 € à titre indicatif, devis avant engagement. 15 questions × 4 assistants (ChatGPT, Gemini, Claude, Perplexity) × 1 essai. Rapport, 60 réponses brutes datées et cinq priorités. Livraison sous 72 h après réception du brief complet.
+- [Comparatif des tarifs](https://ectoplasma44-beep.github.io/ave-site/audit-visibilite-ia-prix.html) — pilote, format étendu sur devis et ressources en autonomie.
 
-- [Open-source tool: llms-txt-aeo-checker](https://github.com/ectoplasma44-beep/llms-txt-aeo-checker): free stdlib-only Python checker for robots.txt / sitemap.xml / llms.txt (AI-crawler readiness / AEO).
-- [AI Crawler Checker — free web tool (100% local)](https://ectoplasma44-beep.github.io/ave-site/ai-crawler-checker.html): paste robots.txt / llms.txt / sitemap.xml, get an instant 0-100 AI-readiness score + the 8 AI crawler verdicts.
-## Real audit demos (traceable raw data)
-- [Aircall demo ├ö├ç├Â reduced protocol](https://ectoplasma44-beep.github.io/ave-site/demos/aircall.html): 5 questions x 3 engines x 3 runs, 45 real answers.
-- [Starter QA ├ö├ç├Â full starter protocol](https://ectoplasma44-beep.github.io/ave-site/demos/starter-qa.html): 10 questions x 3 engines x 3 runs, 90 real answers.
-- [Dental clinic Paris ├ö├ç├Â local segment](https://ectoplasma44-beep.github.io/ave-site/demos/dental-paris.html): local business audit sample.
-- [Local clinic ├ö├ç├Â second local sample](https://ectoplasma44-beep.github.io/ave-site/demos/local-clinic.html).
-- [CRM SaaS ├ö├ç├Â B2B SaaS segment](https://ectoplasma44-beep.github.io/ave-site/demos/crm-saas.html).
+## Exemples historiques du 4 décembre 2026
+Ces études indépendantes utilisent des protocoles et des modèles différents de l’offre pilote.
+- [Aircall • 45 réponses](https://ectoplasma44-beep.github.io/ave-site/demos/aircall.html)
+- [Aircall • 90 réponses](https://ectoplasma44-beep.github.io/ave-site/demos/starter-qa.html)
+- [Dentelia • 12 réponses](https://ectoplasma44-beep.github.io/ave-site/demos/dental-paris.html)
+- [Dentego • 12 réponses](https://ectoplasma44-beep.github.io/ave-site/demos/local-clinic.html)
+- [Pipedrive • 12 réponses](https://ectoplasma44-beep.github.io/ave-site/demos/crm-saas.html)
 
-## Facts
-- All demo numbers come from real AI answers, scored deterministically (scripts/aeo_score.py); raw CSVs are part of each delivery.
-- Delivery 72h, no subscription, raw data included.
-- Contact: contact.aveventures@gmail.com (business mailbox).
+## Outils
+- [Guide technique](https://ectoplasma44-beep.github.io/ave-site/guide-llms-visibility.html)
+- [Guide des citations IA](https://ectoplasma44-beep.github.io/ave-site/etre-cite-par-chatgpt.html)
+- [Vérificateur gratuit](https://ectoplasma44-beep.github.io/ave-site/ai-crawler-checker.html)
+- [Outil Python libre](https://github.com/ectoplasma44-beep/llms-txt-aeo-checker)
+
+Contact professionnel · contact.aveventures@gmail.com
